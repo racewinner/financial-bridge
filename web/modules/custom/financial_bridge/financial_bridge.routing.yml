@@ -1,0 +1,48 @@
+financial_bridge.page:
+  path: '/financial-bridge'
+  defaults:
+    _controller: '\Drupal\financial_bridge\Controller\FinancialBridgeController::content'
+    _title: 'Financial Bridge'
+  requirements:
+    _permission: 'access content'
+
+financial_bridge.invoice.import:
+  path: '/financial-bridge/invoice/import'
+  defaults:
+    _controller: '\Drupal\financial_bridge\Controller\FinancialBridgeController::importInvoice'
+    _title: 'Import Invoice'
+  requirements:
+    _permission: 'access content'
+
+financial_bridge.invoice.list:
+  path: '/financial-bridge/invoice/list'
+  defaults:
+    _controller: '\Drupal\financial_bridge\Controller\FinancialBridgeController::invoiceList'
+    _title: 'Invoice List'
+  requirements:
+    _permission: 'access content'
+
+financial_bridge.customer.import:
+  path: '/financial-bridge/customer/import'
+  defaults:
+    _controller: '\Drupal\financial_bridge\Controller\FinancialBridgeController::importCustomer'
+    _title: 'Import Customer'
+  requirements:
+    _permission: 'access content'
+
+financial_bridge.customer.list:
+  path: '/financial-bridge/customer/list'
+  defaults:
+    _controller: '\Drupal\financial_bridge\Controller\FinancialBridgeController::customerList'
+    _title: 'Customer List'
+  requirements:
+    _permission: 'access content'
+
+financial_bridge.payment.process:
+  path: '/financial-bridge/payment/process'
+  defaults:
+    _controller: '\Drupal\financial_bridge\Controller\FinancialBridgeController::processPayment'
+    _title: 'Process Payment'
+  requirements:
+    _permission: 'access content'
+

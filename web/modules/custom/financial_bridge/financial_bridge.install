@@ -32,6 +32,12 @@ function financial_bridge_schema() {
         'not null' => TRUE,
         'description' => 'The date of the invoice.',
       ],
+      'account_no' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => FALSE,
+        'description' => 'The customer account number associated with this invoice.',
+      ],
       'isActive' => [
         'type' => 'int',
         'length' => 1,
@@ -71,18 +77,31 @@ function financial_bridge_schema() {
         'not null' => TRUE,
         'description' => 'Primary Key: Unique auto-incrementing record ID.',
       ],
-      'invoice_number' => [
+      'account_no' => [
         'type' => 'varchar',
         'length' => 255,
         'not null' => TRUE,
-        'description' => 'The invoice number.',
+        'description' => 'The customer account number.',
       ],
-      'invoice_date' => [
-        'mysql_type' => 'datetime',
-        'pgsql_type' => 'timestamp',
-        'sqlite_type' => 'datetime',
+      'account_name' => [
+        'type' => 'varchar',
+        'length' => 255,
         'not null' => TRUE,
-        'description' => 'The date of the invoice.',
+        'description' => 'The customer account name.',
+      ],
+      'account_email' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+        'description' => 'The customer account email address.',
+      ],
+      'credit_limit' => [
+        'type' => 'numeric',
+        'precision' => 10,
+        'scale' => 2,
+        'not null' => TRUE,
+        'default' => 0,
+        'description' => 'The customer credit limit.',
       ],
       'isActive' => [
         'type' => 'int',
@@ -117,4 +136,3 @@ function financial_bridge_schema() {
 
   return $schema;
 }
-

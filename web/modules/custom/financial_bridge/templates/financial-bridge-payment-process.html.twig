@@ -1,0 +1,574 @@
+{#
+/**
+ * @file
+ * Template for Financial Bridge Payment Process page.
+ *
+ * Available variables:
+ * - title: The page title
+ */
+#}
+
+<div class="financial-bridge-payment-process-page">
+  <style>
+    .financial-bridge-payment-process-page {
+      min-height: 100vh;
+      padding: 24px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    .financial-bridge-payment-process-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 16px 60px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+    }
+
+    .financial-bridge-payment-process-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #ffffff;
+      padding: 38px 24px;
+      text-align: center;
+      position: relative;
+    }
+
+    .financial-bridge-payment-process-header h1 {
+      margin: 0;
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      color: #ffffff;
+    }
+
+    .financial-bridge-payment-process-header p {
+      margin: 16px 0 0 0;
+      font-size: 17px;
+      opacity: 0.95;
+      font-weight: 300;
+    }
+
+    .back-link {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      display: inline-block;
+      padding: 8px 16px;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      transition: opacity 0.3s ease, transform 0.2s ease;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      backdrop-filter: blur(10px);
+    }
+
+    .back-link:hover {
+      opacity: 0.9;
+      transform: translateX(-3px);
+      background: rgba(255, 255, 255, 0.3);
+      text-decoration: none;
+    }
+
+    .financial-bridge-payment-process-content {
+      padding: 38px 24px;
+    }
+
+    .payment-search-form {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 32px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .payment-search-form h3 {
+      margin: 0 0 16px 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: #212529;
+    }
+
+    .payment-search-input-group {
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+    }
+
+    .payment-search-input-wrapper {
+      flex: 1;
+    }
+
+    .payment-search-input-wrapper label {
+      display: block;
+      font-weight: 600;
+      font-size: 13px;
+      color: #495057;
+      margin-bottom: 8px;
+    }
+
+    .payment-search-input-wrapper input {
+      width: 100%;
+      padding: 8px 16px;
+      font-size: 13px;
+      border: 2px solid #dee2e6;
+      border-radius: 8px;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      box-sizing: border-box;
+    }
+
+    .payment-search-input-wrapper input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .load-invoices-button {
+      padding: 8px 24px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.3s ease, transform 0.2s ease;
+      box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+      white-space: nowrap;
+    }
+
+    .load-invoices-button:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+    }
+
+    .load-invoices-button:active {
+      transform: translateY(0);
+    }
+
+    .payment-search-form-element {
+      margin: 0;
+    }
+
+    .payment-invoices-section {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 32px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .payment-invoices-section h3 {
+      margin: 0 0 16px 0;
+      font-size: 24px;
+      font-weight: 600;
+      color: #212529;
+    }
+
+    .payment-invoices-table-wrapper {
+      overflow-x: auto;
+    }
+
+    .payment-invoices-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+    }
+
+    .payment-invoices-table thead {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #ffffff;
+    }
+
+    .payment-invoices-table th {
+      padding: 8px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .payment-invoices-table td {
+      padding: 8px;
+      border-bottom: 1px solid #e9ecef;
+      color: #495057;
+    }
+
+    .payment-invoices-table tbody tr:hover {
+      background-color: #f8f9fa;
+    }
+
+    .payment-invoices-table .invoice-number {
+      font-weight: 600;
+      color: #667eea;
+    }
+
+    .payment-invoices-table .invoice-date {
+      color: #6c757d;
+    }
+
+    .payment-invoices-table .invoice-account-no {
+      font-weight: 600;
+      color: #495057;
+    }
+
+    .payment-invoices-table .invoice-status {
+      display: inline-block;
+      padding: 6px 8px;
+      border-radius: 16px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .payment-invoices-table .invoice-status.active {
+      background-color: #d4edda;
+      color: #155724;
+    }
+
+    .payment-invoices-table .invoice-status.inactive {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+
+    .payment-no-invoices {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 45px 24px;
+      margin-bottom: 32px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      text-align: center;
+    }
+
+    .payment-no-invoices .empty-state-icon {
+      font-size: 64px;
+      margin-bottom: 16px;
+      opacity: 0.7;
+    }
+
+    .payment-no-invoices h3 {
+      margin: 0 0 8px 0;
+      font-size: 18px;
+      color: #495057;
+    }
+
+    .payment-no-invoices p {
+      margin: 0;
+      color: #6c757d;
+      font-size: 13px;
+    }
+
+    .payment-no-invoices strong {
+      color: #212529;
+    }
+
+    .payment-amount-section {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 2px solid #e9ecef;
+    }
+
+    .payment-amount-input-wrapper,
+    .payment-branch-select-wrapper {
+      max-width: 400px;
+      margin-bottom: 16px;
+    }
+
+    .payment-amount-input-wrapper:last-child,
+    .payment-branch-select-wrapper:last-child {
+      margin-bottom: 0;
+    }
+
+    .payment-amount-input-wrapper label,
+    .payment-branch-select-wrapper label {
+      display: block;
+      font-weight: 600;
+      font-size: 13px;
+      color: #212529;
+      margin-bottom: 8px;
+    }
+
+    .payment-amount-input,
+    .payment-branch-select {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 17px;
+      font-weight: 500;
+      border: 2px solid #dee2e6;
+      border-radius: 8px;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      box-sizing: border-box;
+      background-color: #ffffff;
+    }
+
+    .payment-amount-input:focus,
+    .payment-branch-select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .payment-amount-input::placeholder {
+      color: #adb5bd;
+    }
+
+    .payment-branch-select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 18px center;
+      padding-right: 45px;
+    }
+
+    .payment-info-box {
+      background: #f8f9fa;
+      border-left: 4px solid #667eea;
+      padding: 24px;
+      margin-bottom: 32px;
+      border-radius: 8px;
+    }
+
+    .payment-info-box h2 {
+      margin: 0 0 16px 0;
+      font-size: 18px;
+      color: #212529;
+    }
+
+    .payment-info-box p {
+      margin: 0 0 8px 0;
+      color: #495057;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .payment-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .payment-feature {
+      background: #ffffff;
+      border: 2px solid #e9ecef;
+      border-radius: 8px;
+      padding: 24px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .payment-feature:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      border-color: #667eea;
+    }
+
+    .payment-feature-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      font-size: 26px;
+    }
+
+    .payment-feature h3 {
+      margin: 0 0 8px 0;
+      font-size: 24px;
+      font-weight: 600;
+      color: #212529;
+    }
+
+    .payment-feature p {
+      margin: 0;
+      color: #6c757d;
+      line-height: 1.6;
+      font-size: 17px;
+    }
+
+    .coming-soon {
+      text-align: center;
+      padding: 45px 16px;
+      color: #6c757d;
+    }
+
+    .coming-soon-icon {
+      font-size: 64px;
+      margin-bottom: 24px;
+      opacity: 0.7;
+    }
+
+    .coming-soon h2 {
+      font-size: 32px;
+      margin: 0 0 16px 0;
+      color: #495057;
+    }
+
+    .coming-soon p {
+      font-size: 17px;
+      margin: 0;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 768px) {
+      .financial-bridge-payment-process-header {
+        padding: 24px 16px;
+      }
+
+      .financial-bridge-payment-process-header h1 {
+        font-size: 32px;
+      }
+
+      .financial-bridge-payment-process-content {
+        padding: 24px 16px;
+      }
+
+      .back-link {
+        top: 8px;
+        left: 8px;
+        padding: 8px 16px;
+        font-size: 13px;
+      }
+
+      .payment-features {
+        grid-template-columns: 1fr;
+      }
+
+      .payment-search-input-group {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .load-invoices-button {
+        width: 100%;
+      }
+    }
+  </style>
+
+  <div class="financial-bridge-payment-process-container">
+    <div class="financial-bridge-payment-process-header">
+      <a href="/financial-bridge" class="back-link">← Back</a>
+      <h1>{{ title|default('Process Payment') }}</h1>
+      <p>Process payments and manage financial transactions</p>
+    </div>
+
+    <div class="financial-bridge-payment-process-content">
+      <div class="payment-search-form">
+        <h3>Search by Account Number</h3>
+        <form method="get" action="/financial-bridge/payment/process" class="payment-search-form-element">
+          <div class="payment-search-input-group">
+            <div class="payment-search-input-wrapper">
+              <label for="account-number">Account Number</label>
+              <input type="text" id="account-number" name="account_no" value="{{ account_no }}" placeholder="Enter account number">
+            </div>
+            <button type="submit" class="load-invoices-button">Load Invoices</button>
+          </div>
+        </form>
+      </div>
+
+      {% if invoices|length > 0 %}
+        <div class="payment-invoices-section">
+          <h3>Invoices for Account: {{ account_no }}</h3>
+          <div class="payment-invoices-table-wrapper">
+            <table class="payment-invoices-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Invoice Number</th>
+                  <th>Invoice Date</th>
+                  <th>Account Number</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for invoice in invoices %}
+                  <tr>
+                    <td>{{ invoice.id }}</td>
+                    <td class="invoice-number">{{ invoice.invoice_number }}</td>
+                    <td class="invoice-date">{{ invoice.invoice_date }}</td>
+                    <td class="invoice-account-no">{{ invoice.account_no }}</td>
+                    <td>
+                      <span class="invoice-status {{ invoice.isActive ? 'active' : 'inactive' }}">
+                        {{ invoice.isActive ? 'Active' : 'Inactive' }}
+                      </span>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          
+          <div class="payment-amount-section">
+            <div class="payment-amount-input-wrapper">
+              <label for="payment-amount">Payment Amount</label>
+              <input type="number" id="payment-amount" name="payment_amount" step="0.01" min="0" placeholder="Enter payment amount" class="payment-amount-input">
+            </div>
+            
+            <div class="payment-branch-select-wrapper">
+              <label for="payment-branch">Branch</label>
+              <select id="payment-branch" name="branch" class="payment-branch-select">
+                <option value="">-- Select Branch --</option>
+                {% for branch in branches %}
+                  <option value="{{ branch.nid }}">{{ branch.title }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+        </div>
+      {% elseif account_no %}
+        <div class="payment-no-invoices">
+          <div class="empty-state-icon">📄</div>
+          <h3>No Invoices Found</h3>
+          <p>No invoices found for account number: <strong>{{ account_no }}</strong></p>
+        </div>
+      {% endif %}
+
+      <div class="payment-info-box">
+        <h2>Payment Processing</h2>
+        <p>This feature allows you to process payments, track transactions, and manage financial records with API integration. Use this section to handle customer payments, invoice settlements, and financial reconciliation.</p>
+      </div>
+
+      <div class="payment-features">
+        <div class="payment-feature">
+          <div class="payment-feature-icon">💳</div>
+          <h3>Payment Processing</h3>
+          <p>Process customer payments quickly and securely with support for multiple payment methods and gateways.</p>
+        </div>
+
+        <div class="payment-feature">
+          <div class="payment-feature-icon">📊</div>
+          <h3>Transaction Tracking</h3>
+          <p>Track all payment transactions in real-time with detailed records and audit trails for financial compliance.</p>
+        </div>
+
+        <div class="payment-feature">
+          <div class="payment-feature-icon">🔗</div>
+          <h3>API Integration</h3>
+          <p>Seamlessly integrate with external payment gateways and financial systems for automated processing.</p>
+        </div>
+
+        <div class="payment-feature">
+          <div class="payment-feature-icon">✅</div>
+          <h3>Invoice Settlement</h3>
+          <p>Automatically match payments to invoices and update account balances for efficient reconciliation.</p>
+        </div>
+      </div>
+
+      <div class="coming-soon">
+        <div class="coming-soon-icon">🚀</div>
+        <h2>Coming Soon</h2>
+        <p>Payment processing functionality is currently under development. This feature will be available in a future update with full payment gateway integration, transaction management, and financial reporting capabilities.</p>
+      </div>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,12 @@
+account_no,account_name,account_email,credit_limit
+ACC-001,John Doe,john.doe@example.com,5000.00
+ACC-002,Jane Smith,jane.smith@example.com,7500.50
+ACC-003,Bob Johnson,bob.johnson@example.com,3000.00
+ACC-004,Alice Williams,alice.williams@example.com,10000.00
+ACC-005,Charlie Brown,charlie.brown@example.com,2500.75
+ACC-006,Diana Prince,diana.prince@example.com,15000.00
+ACC-007,Edward Norton,edward.norton@example.com,6000.00
+ACC-008,Fiona Apple,fiona.apple@example.com,8500.25
+ACC-009,George Washington,george.washington@example.com,12000.00
+ACC-010,Helen Keller,helen.keller@example.com,4000.50
+

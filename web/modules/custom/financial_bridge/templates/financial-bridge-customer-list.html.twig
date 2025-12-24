@@ -1,0 +1,325 @@
+{#
+/**
+ * @file
+ * Template for Financial Bridge Customer List page.
+ *
+ * Available variables:
+ * - title: The page title
+ * - customers: Array of customer data
+ * - stats: Array of statistics (total, active, inactive)
+ */
+#}
+
+<div class="financial-bridge-customer-list-page">
+  <style>
+    .financial-bridge-customer-list-page {
+      min-height: 100vh;
+      padding: 24px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    .financial-bridge-customer-list-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 16px 60px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+    }
+
+    .financial-bridge-customer-list-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #ffffff;
+      padding: 24px 24px;
+      text-align: center;
+      position: relative;
+    }
+
+    .financial-bridge-customer-list-header h1 {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      color: #ffffff;
+    }
+
+    .financial-bridge-customer-list-header p {
+      margin: 16px 0 0 0;
+      font-size: 17px;
+      opacity: 0.95;
+      font-weight: 300;
+    }
+
+    .back-link {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      display: inline-block;
+      padding: 8px 16px;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      transition: opacity 0.3s ease, transform 0.2s ease;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      backdrop-filter: blur(10px);
+    }
+
+    .back-link:hover {
+      opacity: 0.9;
+      transform: translateX(-3px);
+      background: rgba(255, 255, 255, 0.3);
+      text-decoration: none;
+    }
+
+    .financial-bridge-customer-list-content {
+      padding: 38px 24px;
+    }
+
+    .customer-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .customer-stat {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #ffffff;
+      padding: 25px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .customer-stat-value {
+      font-size: 32px;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+    }
+
+    .customer-stat-label {
+      font-size: 13px;
+      opacity: 0.9;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .customer-table-wrapper {
+      overflow-x: auto;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .customer-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+    }
+
+    .customer-table thead {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #ffffff;
+    }
+
+    .customer-table th {
+      padding: 18px 16px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .customer-table tbody tr {
+      border-bottom: 1px solid #e9ecef;
+      transition: background-color 0.2s ease;
+    }
+
+    .customer-table tbody tr:hover {
+      background-color: #f8f9fa;
+    }
+
+    .customer-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .customer-table td {
+      padding: 18px 16px;
+      font-size: 17px;
+      color: #212529;
+    }
+
+    .customer-account-no {
+      font-weight: 600;
+      color: #667eea;
+    }
+
+    .customer-email {
+      color: #6c757d;
+    }
+
+    .customer-credit-limit {
+      font-weight: 600;
+      color: #28a745;
+    }
+
+    .customer-status {
+      display: inline-block;
+      padding: 6px 8px;
+      border-radius: 16px;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .customer-status.active {
+      background-color: #d4edda;
+      color: #155724;
+    }
+
+    .customer-status.inactive {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 45px 16px;
+      color: #6c757d;
+    }
+
+    .empty-state-icon {
+      font-size: 52px;
+      margin-bottom: 16px;
+      opacity: 0.5;
+    }
+
+    .empty-state h2 {
+      font-size: 18px;
+      margin: 0 0 8px 0;
+      color: #495057;
+    }
+
+    .empty-state p {
+      font-size: 13px;
+      margin: 0 0 24px 0;
+    }
+
+    .empty-state-link {
+      display: inline-block;
+      padding: 14px 28px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: opacity 0.3s ease, transform 0.2s ease;
+    }
+
+    .empty-state-link:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+      text-decoration: none;
+    }
+
+    @media (max-width: 768px) {
+      .financial-bridge-customer-list-header {
+        padding: 24px 16px;
+      }
+
+      .financial-bridge-customer-list-header h1 {
+        font-size: 32px;
+      }
+
+      .financial-bridge-customer-list-content {
+        padding: 24px 16px;
+      }
+
+      .back-link {
+        top: 8px;
+        left: 8px;
+        padding: 8px 16px;
+        font-size: 13px;
+      }
+
+      .customer-table {
+        font-size: 13px;
+      }
+
+      .customer-table th,
+      .customer-table td {
+        padding: 8px 8px;
+      }
+    }
+  </style>
+
+  <div class="financial-bridge-customer-list-container">
+    <div class="financial-bridge-customer-list-header">
+      <a href="/financial-bridge" class="back-link">← Back</a>
+      <h1>{{ title|default('Customer List') }}</h1>
+      <p>View and manage all your imported customers</p>
+    </div>
+
+    <div class="financial-bridge-customer-list-content">
+      {% if customers|length > 0 %}
+        <div class="customer-stats">
+          <div class="customer-stat">
+            <div class="customer-stat-value">{{ stats.total }}</div>
+            <div class="customer-stat-label">Total Customers</div>
+          </div>
+          <div class="customer-stat">
+            <div class="customer-stat-value">{{ stats.active }}</div>
+            <div class="customer-stat-label">Active Customers</div>
+          </div>
+          <div class="customer-stat">
+            <div class="customer-stat-value">{{ stats.inactive }}</div>
+            <div class="customer-stat-label">Inactive Customers</div>
+          </div>
+        </div>
+
+        <div class="customer-table-wrapper">
+          <table class="customer-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Account Number</th>
+                <th>Account Name</th>
+                <th>Email</th>
+                <th>Credit Limit</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for customer in customers %}
+                <tr>
+                  <td>{{ customer.id }}</td>
+                  <td class="customer-account-no">{{ customer.account_no }}</td>
+                  <td>{{ customer.account_name }}</td>
+                  <td class="customer-email">{{ customer.account_email }}</td>
+                  <td class="customer-credit-limit">${{ customer.credit_limit }}</td>
+                  <td>
+                    <span class="customer-status {{ customer.isActive ? 'active' : 'inactive' }}">
+                      {{ customer.isActive ? 'Active' : 'Inactive' }}
+                    </span>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <div class="empty-state-icon">👥</div>
+          <h2>No Customers Found</h2>
+          <p>You haven't imported any customers yet. Start by importing your first customer file.</p>
+          <a href="/financial-bridge/customer/import" class="empty-state-link">Import Customers</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+

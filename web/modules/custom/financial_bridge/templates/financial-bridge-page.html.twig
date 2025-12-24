@@ -1,0 +1,238 @@
+{#
+/**
+ * @file
+ * Template for Financial Bridge page.
+ *
+ * Available variables:
+ * - title: The page title
+ * - content: The page content
+ */
+#}
+
+<div class="financial-bridge-page">
+  <style>
+    .financial-bridge-page {
+      min-height: 100vh;
+      padding: 24px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    .financial-bridge-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 16px 60px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+    }
+
+    .financial-bridge-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #ffffff;
+      padding: 24px 24px;
+      text-align: center;
+    }
+
+    .financial-bridge-header h1 {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      color: #ffffff;
+    }
+
+    .financial-bridge-header p {
+      margin: 16px 0 0 0;
+      font-size: 16px;
+      opacity: 0.95;
+      font-weight: 300;
+    }
+
+    .financial-bridge-content {
+      padding: 24px 24px;
+    }
+
+    .financial-bridge-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .financial-bridge-card {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 24px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid #e9ecef;
+    }
+
+    .financial-bridge-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    .financial-bridge-card-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      font-size: 26px;
+    }
+
+    .financial-bridge-card h3 {
+      margin: 0 0 8px 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: #212529;
+    }
+
+    .financial-bridge-card p {
+      margin: 0 0 16px 0;
+      color: #6c757d;
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    .financial-bridge-card-link {
+      display: inline-block;
+      padding: 8px 12px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: opacity 0.3s ease;
+      margin-right: 8px;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .financial-bridge-card-link:hover {
+      opacity: 0.9;
+    }
+
+    .financial-bridge-card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .financial-bridge-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+    }
+
+    .financial-bridge-stat {
+      text-align: center;
+      padding: 24px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 8px;
+      color: #ffffff;
+    }
+
+    .financial-bridge-stat-value {
+      font-size: 40px;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+    }
+
+    .financial-bridge-stat-label {
+      font-size: 16px;
+      opacity: 0.9;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 768px) {
+      .financial-bridge-header {
+        padding: 24px 16px;
+      }
+
+      .financial-bridge-header h1 {
+        font-size: 32px;
+      }
+
+      .financial-bridge-content {
+        padding: 24px 16px;
+      }
+
+      .financial-bridge-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <div class="financial-bridge-container">
+    <div class="financial-bridge-header">
+      <h1>{{ title|default('Financial Bridge') }}</h1>
+      <p>Manage your invoices, customers, and financial data with ease</p>
+    </div>
+
+    <div class="financial-bridge-content">
+      <div class="financial-bridge-stats">
+        <div class="financial-bridge-stat">
+          <div class="financial-bridge-stat-value">0</div>
+          <div class="financial-bridge-stat-label">Invoices</div>
+        </div>
+        <div class="financial-bridge-stat">
+          <div class="financial-bridge-stat-value">0</div>
+          <div class="financial-bridge-stat-label">Customers</div>
+        </div>
+        <div class="financial-bridge-stat">
+          <div class="financial-bridge-stat-value">$0</div>
+          <div class="financial-bridge-stat-label">Total Revenue</div>
+        </div>
+      </div>
+
+      <div class="financial-bridge-cards">
+        <div class="financial-bridge-card">
+          <div class="financial-bridge-card-icon">📄</div>
+          <h3>Manage Invoices</h3>
+          <p>Upload and import invoice data from various sources. Supports multiple file formats and bulk imports.</p>
+          <div class="financial-bridge-card-links">
+            <a href="/financial-bridge/invoice/import" class="financial-bridge-card-link">Import Now</a>
+            <a href="/financial-bridge/invoice/list" class="financial-bridge-card-link">View Invoices</a>
+          </div>
+        </div>
+
+        <div class="financial-bridge-card">
+          <div class="financial-bridge-card-icon">👥</div>
+          <h3>Manage Customers</h3>
+          <p>Upload and import customer data including account information, contact details, and credit limits.</p>
+          <div class="financial-bridge-card-links">
+            <a href="/financial-bridge/customer/import" class="financial-bridge-card-link">Import Now</a>
+            <a href="/financial-bridge/customer/list" class="financial-bridge-card-link">View Customers</a>
+          </div>
+        </div>
+
+        <div class="financial-bridge-card">
+          <div class="financial-bridge-card-icon">💰</div>
+          <h3>Payment Processing</h3>
+          <p>Process payments, track transactions, and manage financial records with API integration.</p>
+          <a href="/financial-bridge/payment/process" class="financial-bridge-card-link">Process Payment</a>
+        </div>
+
+        <div class="financial-bridge-card">
+          <div class="financial-bridge-card-icon">📊</div>
+          <h3>Financial Reports</h3>
+          <p>Generate comprehensive financial reports and analytics to track your business performance.</p>
+          <a href="#" class="financial-bridge-card-link">View Reports</a>
+        </div>
+      </div>
+
+      {% if content %}
+        <div class="financial-bridge-additional-content">
+          {{ content }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
