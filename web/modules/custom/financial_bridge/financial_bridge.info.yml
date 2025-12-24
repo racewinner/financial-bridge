@@ -1,0 +1,7 @@
+name: 'Financial Ledger & Payment Integration System'
+type: module
+description: 'A custom Drupal 11 module to manage invoice imports, customer credit data, payment processing with API integration, and financial reporting'
+core_version_requirement: ^11
+package: Custom
+dependencies: []
+version: 1.0.0

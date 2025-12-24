@@ -1,0 +1,120 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for the financial_bridge module.
+ */
+
+/**
+ * Implements hook_schema().
+ */
+function financial_bridge_schema() {
+  $schema = [];
+
+  $schema['fb_invoices'] = [
+    'description' => 'Outstanding invoices stored in a custom DB table.',
+    'fields' => [
+      'id' => [
+        'type' => 'serial',
+        'not null' => TRUE,
+        'description' => 'Primary Key: Unique auto-incrementing record ID.',
+      ],
+      'invoice_number' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+        'description' => 'The invoice number.',
+      ],
+      'invoice_date' => [
+        'mysql_type' => 'datetime',
+        'pgsql_type' => 'timestamp',
+        'sqlite_type' => 'datetime',
+        'not null' => TRUE,
+        'description' => 'The date of the invoice.',
+      ],
+      'isActive' => [
+        'type' => 'int',
+        'length' => 1,
+        'not null' => TRUE,
+        'default' => 1,
+        'description' => 'Indicates if the invoice is active (1) or inactive (0).',
+      ],
+      'isDeleted' => [
+        'type' => 'int',
+        'length' => 1,
+        'not null' => TRUE,
+        'default' => 0,
+        'description' => 'Indicates if the invoice is deleted (1) or not (0).',
+      ],
+      'dateDeleted' => [
+        'mysql_type' => 'datetime',
+        'pgsql_type' => 'timestamp',
+        'sqlite_type' => 'datetime',
+        'not null' => FALSE,
+        'description' => 'The date and time when the invoice was deleted.',
+      ],
+      'DeletedByUser' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => FALSE,
+        'description' => 'The user ID of the user who deleted the invoice.',
+      ],
+    ],
+    'primary key' => ['id'],
+  ];
+
+  $schema['fb_customer'] = [
+    'description' => 'Customer records stored in a custom DB table.',
+    'fields' => [
+      'id' => [
+        'type' => 'serial',
+        'not null' => TRUE,
+        'description' => 'Primary Key: Unique auto-incrementing record ID.',
+      ],
+      'invoice_number' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+        'description' => 'The invoice number.',
+      ],
+      'invoice_date' => [
+        'mysql_type' => 'datetime',
+        'pgsql_type' => 'timestamp',
+        'sqlite_type' => 'datetime',
+        'not null' => TRUE,
+        'description' => 'The date of the invoice.',
+      ],
+      'isActive' => [
+        'type' => 'int',
+        'length' => 1,
+        'not null' => TRUE,
+        'default' => 1,
+        'description' => 'Indicates if the customer is active (1) or inactive (0).',
+      ],
+      'isDeleted' => [
+        'type' => 'int',
+        'length' => 1,
+        'not null' => TRUE,
+        'default' => 0,
+        'description' => 'Indicates if the customer is deleted (1) or not (0).',
+      ],
+      'dateDeleted' => [
+        'mysql_type' => 'datetime',
+        'pgsql_type' => 'timestamp',
+        'sqlite_type' => 'datetime',
+        'not null' => FALSE,
+        'description' => 'The date and time when the customer was deleted.',
+      ],
+      'DeletedByUser' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => FALSE,
+        'description' => 'The user ID of the user who deleted the customer.',
+      ],
+    ],
+    'primary key' => ['id'],
+  ];
+
+  return $schema;
+}
+
